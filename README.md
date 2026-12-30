@@ -1,5 +1,10 @@
 # baysoz-modelbound
 
+[![CI](https://github.com/yazilimbaysoz-svg/baysoz-modelbound/actions/workflows/ci.yml/badge.svg)](https://github.com/yazilimbaysoz-svg/baysoz-modelbound/actions/workflows/ci.yml)
+[![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Attribution](https://img.shields.io/badge/By-Bays%C3%B6z%20Labs-purple.svg)](mailto:baysozlabs@proton.me)
+
 **Offline multi-format AI model artifact forensic oracle — Baysöz Labs <baysozlabs@proton.me>**
 
 `baysoz-modelbound` reconstructs exact binary boundaries of GGUF v2/v3, safetensors, PyTorch ZIP/pickle and ONNX artifacts, detects bytes appended behind the last declared tensor (CWE-506), disassembles pickle opcode streams without unpickling (CWE-502), audits model-controlled chat templates for prompt injection and Jinja2 escapes, and emits reproducible adversarial witnesses plus SARIF 2.1.0 for CI gates.
@@ -121,6 +126,9 @@ counts: INFO=0 LOW=0 MEDIUM=0 HIGH=8 CRITICAL=10
         - artifact (RCE) @79: contains 27 hidden bytes
         - loader (RCE) @79: may map or execute appended region
 ```
+
+## Architecture
+Bounded file discovery → magic sniffing → format-specific static parser (exact tensor-layout reconstruction and declared data-end computation) → template/metadata injection scan → canonical SHA-256 digest pin verification → policy enforcement → sorted findings with adversarial witnesses → text / JSON / SARIF 2.1.0 emission. No unpickling, no model loading, no archive extraction, no template rendering. Full details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Detection catalog
 | Rule | Severity | CWE / OWASP LLM | Capability |
