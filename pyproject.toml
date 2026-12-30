@@ -1,0 +1,61 @@
+# Baysöz Labs <baysozlabs@proton.me> — baysoz-modelbound
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-modelbound"
+version = "1.0.0"
+description = "Offline multi-format AI model artifact forensic oracle for GGUF, safetensors, PyTorch pickle, ONNX and chat templates with appended-payload detection, adversarial witnesses and SARIF 2.1.0 CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { file = "LICENSE" }
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+    "appsec",
+    "redteam",
+    "model-supply-chain",
+    "gguf",
+    "safetensors",
+    "pickle",
+    "onnx",
+    "sarif",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.9", "semgrep>=1.100"]
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-modelbound"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-modelbound"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-modelbound/issues"
+
+[project.scripts]
+baysoz-modelbound = "modelbound.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modelbound"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

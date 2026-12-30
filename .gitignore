@@ -1,0 +1,13 @@
+# Baysöz Labs <baysozlabs@proton.me> — baysoz-modelbound .gitignore
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.semgrep/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+uv.lock
